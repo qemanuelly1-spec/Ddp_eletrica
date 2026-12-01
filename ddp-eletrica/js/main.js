@@ -81,7 +81,7 @@ const safetyBlock = () => `
 
 /* Galeria de um serviço: até 10 fotos verticais (retrato 3:4) */
 const galeriaServico = s => `
-  <div class="gal">${s.gallery.slice(0, 10).map((g, i) => `<img src="${g}" alt="${esc(s.title)} — foto ${i + 1}" loading="lazy" data-lb="${g}" data-cap="${esc(s.title)}">`).join("")}</div>`;
+  <div class="gal">${s.gallery.slice(0, 10).map((g, i) => `<img src="${g}" alt="${esc(s.title)} — foto ${i + 1}" loading="lazy"${/planta/.test(g) ? ' class="planta"' : ""} data-lb="${g}" data-cap="${esc(s.title)}">`).join("")}</div>`;
 
 /* Página Projetos: uma galeria separada para cada serviço */
 const galeriasPorServico = () => SERVICES.filter(s => s.gallery && s.gallery.length).map(s => `

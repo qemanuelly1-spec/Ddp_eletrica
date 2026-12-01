@@ -91,7 +91,18 @@ const SERVICES = [
     description:["Montagem de painéis elétricos de distribuição, comando e controle sob medida para cada aplicação industrial. O trabalho inclui a organização interna dos componentes, a identificação de circuitos e a conferência elétrica, com testes realizados antes da entrega — o painel chega à obra pronto para entrar em operação.","Todos os painéis são montados com componentes definidos em projeto e acompanhados por registro fotográfico e documentação técnica da montagem."],
     steps:["Análise do diagrama e da lista de materiais aprovada pelo cliente","Montagem mecânica de componentes e barramentos","Cabeamento, identificação e organização interna","Testes de continuidade, isolamento e funcionamento","Entrega com documentação e registro fotográfico"] },
   { slug:"aterramento-spda", title:"Aterramento e SPDA", short:"Aterramento e SPDA", icon:"shield", image:IMG.aterramento,
-    gallery:[],
+    gallery:[
+      "img/aterramento/aterramento-v1.jpg",
+      "img/aterramento/aterramento-v2.jpg",
+      "img/aterramento/aterramento-v3.jpg",
+      "img/aterramento/aterramento-v4.jpg",
+      "img/aterramento/aterramento-v5.jpg",
+      "img/aterramento/aterramento-v6.jpg",
+      "img/aterramento/aterramento-v7.jpg",
+      "img/aterramento/aterramento-v8.jpg",
+      "img/aterramento/aterramento-v9.jpg",
+      "img/aterramento/aterramento-v10.jpg"
+    ],
     card:"Proteção de pessoas, equipamentos e instalações.",
     topics:["Malha de aterramento","Para-raios: captores e descidas","Medição de resistência"],
     summary:"Sistemas de aterramento e de proteção contra descargas atmosféricas (para-raios), dimensionados para proteger pessoas, equipamentos e instalações.",
@@ -116,7 +127,11 @@ const SERVICES = [
     steps:["Agendamento e inspeção inicial da instalação","Execução da manutenção com bloqueio e procedimentos de segurança","Medições, termografia e testes funcionais","Relatório com fotos, checklist e pendências","Recomendações e plano de manutenção contínua"],
     note:"Deslocamento, hospedagem e alimentação da equipe incluídos no orçamento." },
   { slug:"projetos-eletricos", title:"Projetos de Engenharia Elétrica", short:"Projetos Elétricos", icon:"ruler", image:IMG.projetos,
-    gallery:[],
+    gallery:[
+      "img/projetos/projetos-planta-1.png",
+      "img/projetos/projetos-planta-2.png",
+      "img/projetos/projetos-planta-3.png"
+    ],
     card:"Projetos com engenheiro eletricista responsável.",
     topics:["Aterramento e subestações","Estudo de seletividade","Entrega com ART"],
     summary:"Em parceria com engenheiro eletricista: projetos de aterramento, infraestrutura, motores elétricos e subestações, além de estudo de seletividade da proteção.",

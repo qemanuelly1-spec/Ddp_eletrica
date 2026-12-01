@@ -226,6 +226,8 @@ footer{background:var(--navy);color:#C3CCD8;border-top:1px solid rgba(255,255,25
 .gal-svc-head h3{display:flex;align-items:center;gap:10px;font-size:22px;text-transform:uppercase;margin:0}
 .gal-svc-head h3 .ico{width:22px;height:22px}
 .gal img:hover{opacity:.85}
+/* plantas/desenhos de projeto: mostra o desenho inteiro, sem cortar */
+.gal img.planta{object-fit:contain;background:#fff;border:1px solid rgba(0,0,0,.12);padding:6px}
 /* card de serviço com foto */
 .scard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
 .scard:hover{transform:translateY(-4px);box-shadow:0 24px 44px -28px rgba(11,31,58,.35);border-color:#D2D9E2}
