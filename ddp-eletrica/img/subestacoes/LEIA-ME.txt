@@ -1,0 +1,5 @@
+Fotos da galeria do serviço: Subestações de Média e Baixa Tensão
+
+- Coloque aqui até 10 fotos VERTICAIS (formato retrato 3:4, ex.: 900x1200).
+- Nomeie assim: subestacoes-v1.jpg, subestacoes-v2.jpg ... subestacoes-v10.jpg
+- Depois as fotos precisam ser listadas no campo "gallery" do serviço em js/conteudo.js.

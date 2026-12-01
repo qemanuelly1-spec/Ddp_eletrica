@@ -1,0 +1,5 @@
+Fotos da galeria do serviço: Montagem de Painéis Elétricos
+
+- Coloque aqui até 10 fotos VERTICAIS (formato retrato 3:4, ex.: 900x1200).
+- Nomeie assim: paineis-v1.jpg, paineis-v2.jpg ... paineis-v10.jpg
+- Depois as fotos precisam ser listadas no campo "gallery" do serviço em js/conteudo.js.
