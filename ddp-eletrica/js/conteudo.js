@@ -6,7 +6,7 @@ const IMG = {
   instalacoes: CDN + "/4a3d7dbede73864f20d0f1b6fa42475a_generated_bbbd5c0a.png",
   paineis: CDN + "/3121a96db079abe050e23914f5c927e1_generated_638f4cb9.png",
   aterramento: CDN + "/539eba6b5c6010f1aefa8c9f6f356f5e_generated_7c05c43e.png",
-  manutencao: CDN + "/a2e6372bd376a67fbb8255c693b3d24f_generated_6bbfaa5d.png",
+  manutencao: "img/manutencao/manutencao-3.jpg",
   projetos: CDN + "/7cf218c863045402305dc1f4b7fbe6bf_generated_32bd643a.png",
   subestacao: CDN + "/7c67185db42fc98eb99d9953ffc6e9c2_generated_83a58687.png",
   agroindustria: CDN + "/2ed9fea50b7ca2695835a98cc302619a_generated_a6d368ee.png",
@@ -21,49 +21,66 @@ const IMG = {
    e no carrossel de fundo dos banners das páginas internas.
    Para adicionar uma foto: coloque o arquivo na pasta img/ e acrescente uma linha aqui. */
 const GALERIA = [
-  { src:"img/galeria-1.jpg", legenda:"Montagem e conferência de painel de distribuição" },
-  { src:"img/galeria-2.jpg", legenda:"Quadro de automação e comando industrial" },
-  { src:"img/galeria-3.jpg", legenda:"Bornes e cabeamento identificado em painel" },
-  { src:"img/galeria-4.jpg", legenda:"Painel de controle com controlador e bornes" },
-  { src:"img/galeria-5.jpg", legenda:"Manutenção de quadro elétrico em galpão industrial" },
-  { src:"img/galeria-6.jpg", legenda:"Medições elétricas em painel de contatores" },
-  { src:"img/galeria-7.jpg", legenda:"Inspeção de quadro de distribuição com multímetro" }
+  { src:"img/manutencao/manutencao-1.jpg", legenda:"Chaves seccionadoras e barramentos de distribuição" },
+  { src:"img/manutencao/manutencao-2.jpg", legenda:"Régua de bornes e cabeamento de comando identificado" },
+  { src:"img/manutencao/manutencao-3.jpg", legenda:"Painel de inversores de frequência em operação" },
+  { src:"img/manutencao/manutencao-4.jpg", legenda:"Painel de comando com soft starters e contatores" },
+  { src:"img/manutencao/manutencao-5.jpg", legenda:"Quadro de comando de motores com soft starter" },
+  { src:"img/manutencao/manutencao-6.jpg", legenda:"Painel sinótico de controle de silos e transportadores" },
+  { src:"img/manutencao/manutencao-7.jpg", legenda:"Porta de painel com sinaleiros e botoeiras de comando" },
+  { src:"img/manutencao/manutencao-8.jpg", legenda:"Seccionadoras e barramentos em painel de força" },
+  { src:"img/manutencao/manutencao-9.jpg", legenda:"Painel de força e comando com soft starters" }
 ];
 const G = n => GALERIA[n - 1].src;
-/* Monta 10 fotos para a galeria de um serviço, repetindo as da GALERIA a partir de uma posição */
-const dez = inicio => Array.from({ length: 10 }, (_, i) => GALERIA[(inicio + i) % GALERIA.length].src);
+/* GALERIAS DOS SERVIÇOS
+   Cada serviço tem a sua própria galeria (campo "gallery"), com até 10 fotos VERTICAIS
+   (formato retrato 3:4 — ex.: 900x1200). Elas aparecem na página do serviço e,
+   separadas por serviço, na página Projetos.
+   Para trocar: coloque as fotos numa pasta (ex.: img/subestacoes/) e liste os caminhos
+   no "gallery" do serviço, como já está feito em Manutenção.
+   Serviço com gallery:[] (sem fotos) não mostra galeria nenhuma. */
 
 const SERVICES = [
   { slug:"instalacoes-eletricas-industriais", title:"Instalações Elétricas Industriais", short:"Instalações Industriais", icon:"factory", image:IMG.instalacoes,
-    gallery:dez(4),
+    gallery:[],
     card:"Instalação completa para indústrias, armazéns e agroindústrias.",
     topics:["Eletrocalhas, leitos e eletrodutos","Cabeamento de força e comando","Iluminação industrial"],
     summary:"Execução completa de instalações elétricas para indústrias, armazéns e agroindústrias: eletrocalhas, leitos, eletrodutos, cabeamento de força e comando e iluminação industrial, sempre conforme as normas técnicas.",
     description:["A DDP Elétrica executa a instalação elétrica industrial do início ao fim: do lançamento de eletrocalhas, leitos e eletrodutos ao cabeamento de força e comando, montagem de quadros e iluminação industrial. Cada etapa é acompanhada por supervisão técnica própria e segue as normas técnicas brasileiras, com identificação de circuitos, ensaios e organização da documentação para a operação e a manutenção da planta.","Atuamos em indústrias, armazéns, agroindústrias e unidades de armazenagem de grãos, em obras novas e em ampliações de instalações em operação — sempre com planejamento de execução por etapas para não interromper a produção."],
     steps:["Visita técnica e levantamento das necessidades da planta","Planejamento de execução por etapas de obra","Infraestrutura: eletrocalhas, leitos, eletrodutos e caixas","Cabeamento de força e comando com identificação e ensaios","Iluminação industrial, quadros e comissionamento final"] },
   { slug:"subestacoes", title:"Subestações de Média e Baixa Tensão", short:"Subestações", icon:"zap", image:IMG.subestacao,
-    gallery:dez(1),
+    gallery:[],
     card:"Obras de grande porte para a indústria e o agronegócio.",
     topics:["Montagem eletromecânica","Padrões da concessionária","Acompanhamento da energização"],
     summary:"Montagem e instalação de subestações de média e baixa tensão, com obras de grande porte para o setor industrial e o agronegócio, seguindo os padrões da concessionária e as normas de segurança.",
     description:["Montagem e instalação de subestações de média e baixa tensão para indústrias e o agronegócio, incluindo obras de grande porte. A execução segue os padrões da concessionária local e as normas de segurança, com atenção à estrutura de apoio, ao aterramento, à proteção e aos ensaios de energização.","A equipe da DDP Elétrica atua na montagem eletromecânica, na interligação de transformadores e cubículos, na instalação de painéis de proteção e medição e no acompanhamento da energização junto à concessionária."],
     steps:["Análise da demanda e definição da configuração da subestação","Montagem eletromecânica de estruturas, cubículos e transformadores","Aterramento, proteção e interligações de média e baixa tensão","Ensaios, comissionamento e checklist de segurança","Acompanhamento da energização junto à concessionária"] },
   { slug:"paineis-eletricos", title:"Montagem de Painéis Elétricos", short:"Painéis Elétricos", icon:"circuit", image:IMG.paineis,
-    gallery:dez(2),
+    gallery:[],
     card:"Painéis sob medida, prontos para entrar em operação.",
     topics:["Distribuição, comando e controle","Identificação de circuitos","Testes antes da entrega"],
     summary:"Montagem de painéis de distribuição, comando e controle, com organização, identificação e testes antes da entrega.",
     description:["Montagem de painéis elétricos de distribuição, comando e controle sob medida para cada aplicação industrial. O trabalho inclui a organização interna dos componentes, a identificação de circuitos e a conferência elétrica, com testes realizados antes da entrega — o painel chega à obra pronto para entrar em operação.","Todos os painéis são montados com componentes definidos em projeto e acompanhados por registro fotográfico e documentação técnica da montagem."],
     steps:["Análise do diagrama e da lista de materiais aprovada pelo cliente","Montagem mecânica de componentes e barramentos","Cabeamento, identificação e organização interna","Testes de continuidade, isolamento e funcionamento","Entrega com documentação e registro fotográfico"] },
   { slug:"aterramento-spda", title:"Aterramento e SPDA", short:"Aterramento e SPDA", icon:"shield", image:IMG.aterramento,
-    gallery:dez(6),
+    gallery:[],
     card:"Proteção de pessoas, equipamentos e instalações.",
     topics:["Malha de aterramento","Para-raios: captores e descidas","Medição de resistência"],
     summary:"Sistemas de aterramento e de proteção contra descargas atmosféricas (para-raios), dimensionados para proteger pessoas, equipamentos e instalações.",
     description:["Sistemas de aterramento e de proteção contra descargas atmosféricas projetados e executados para proteger pessoas, equipamentos e instalações. A DDP Elétrica realiza a malha de aterramento, as descidas, os captores e a equipotencialização, com medições de resistência e documentação dos resultados.","O dimensionamento considera as características do solo, a estrutura da edificação e os equipamentos instalados, garantindo um sistema compatível com a operação e com as exigências normativas."],
     steps:["Avaliação do solo e definição do dimensionamento","Execução da malha de aterramento e hastes","Instalação de captores, descidas e equipotencialização","Medição de resistência de aterramento","Relatório técnico com resultados e ART quando aplicável"] },
-  { slug:"manutencao-eletrica", title:"Manutenção Preventiva e Corretiva", short:"Manutenção", icon:"wrench", image:IMG.manutencao,
-    gallery:dez(5),
+   { slug:"manutencao-eletrica", title:"Manutenção Preventiva e Corretiva", short:"Manutenção", icon:"wrench", image:IMG.manutencao,
+    gallery:[
+      "img/manutencao/manutencao-v1.jpg",
+      "img/manutencao/manutencao-v2.jpg",
+      "img/manutencao/manutencao-v3.jpg",
+      "img/manutencao/manutencao-v4.jpg",
+      "img/manutencao/manutencao-v5.jpg",
+      "img/manutencao/manutencao-v6.jpg",
+      "img/manutencao/manutencao-v7.jpg",
+      "img/manutencao/manutencao-v8.jpg",
+      "img/manutencao/manutencao-v9.jpg"
+    ],
     card:"Atendimento programado e emergencial em todo o Tocantins.",
     topics:["Preventiva e corretiva","Termografia e medições","Relatório com fotos e checklist"],
     summary:"Manutenção elétrica programada e emergencial em todo o estado e região, com relatório de execução, fotos, checklist e pendências identificadas ao final de cada serviço.",
@@ -71,7 +88,7 @@ const SERVICES = [
     steps:["Agendamento e inspeção inicial da instalação","Execução da manutenção com bloqueio e procedimentos de segurança","Medições, termografia e testes funcionais","Relatório com fotos, checklist e pendências","Recomendações e plano de manutenção contínua"],
     note:"Deslocamento, hospedagem e alimentação da equipe incluídos no orçamento." },
   { slug:"projetos-eletricos", title:"Projetos de Engenharia Elétrica", short:"Projetos Elétricos", icon:"ruler", image:IMG.projetos,
-    gallery:dez(3),
+    gallery:[],
     card:"Projetos com engenheiro eletricista responsável.",
     topics:["Aterramento e subestações","Estudo de seletividade","Entrega com ART"],
     summary:"Em parceria com engenheiro eletricista: projetos de aterramento, infraestrutura, motores elétricos e subestações, além de estudo de seletividade da proteção.",

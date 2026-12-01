@@ -79,12 +79,19 @@ const safetyBlock = () => `
     </div>
   </div></section>`;
 
-const galeriaGrid = () => `
-  <div class="photo-grid">
-    ${GALERIA.map(g => `<figure class="photo reveal" data-lb="${g.src}" data-cap="${esc(g.legenda)}">
-      <img src="${g.src}" alt="${esc(g.legenda)}" loading="lazy"><figcaption>${g.legenda}</figcaption>
-    </figure>`).join("")}
-  </div>`;
+/* Galeria de um serviço: até 10 fotos verticais (retrato 3:4) */
+const galeriaServico = s => `
+  <div class="gal">${s.gallery.slice(0, 10).map((g, i) => `<img src="${g}" alt="${esc(s.title)} — foto ${i + 1}" loading="lazy" data-lb="${g}" data-cap="${esc(s.title)}">`).join("")}</div>`;
+
+/* Página Projetos: uma galeria separada para cada serviço */
+const galeriasPorServico = () => SERVICES.filter(s => s.gallery && s.gallery.length).map(s => `
+  <div class="gal-svc reveal">
+    <div class="gal-svc-head">
+      <h3>${ic(s.icon)} ${s.title}</h3>
+      <a class="link-arrow" href="#/servicos/${s.slug}">Ver serviço ${arrow}</a>
+    </div>
+    ${galeriaServico(s)}
+  </div>`).join("");
 
 /* Banner das páginas internas: carrossel de fundo com as fotos da GALERIA */
 const pageHero = (eyebrow, title, text, img, crumb) => `
@@ -186,8 +193,8 @@ const PAGES = {
         ${s.note ? `<div class="note">${s.note}</div>` : ""}
         <h3 style="font-size:26px;margin-top:44px;text-transform:uppercase">Como executamos</h3>
         <ol class="steps">${s.steps.map(t => `<li>${t}</li>`).join("")}</ol>
-        <h3 style="font-size:26px;margin-top:52px;text-transform:uppercase">Galeria</h3>
-        <div class="gal">${s.gallery.map(g => `<img src="${g}" alt="${esc(s.title)}" loading="lazy" data-lb="${g}" data-cap="${esc(s.title)}">`).join("")}</div>
+        ${s.gallery && s.gallery.length ? `<h3 style="font-size:26px;margin-top:52px;text-transform:uppercase">Galeria</h3>
+        ${galeriaServico(s)}` : ""}
       </div>
       <aside class="side">
         <div class="side-box dark">
@@ -211,8 +218,8 @@ const PAGES = {
       <div class="proj-grid" id="pgrid">${PROJECTS.map(projCard).join("")}</div>
     </div></section>
     <section class="sec"><div class="wrap">
-      <div class="sec-head"><div><span class="eyebrow">Registro de campo</span><h2 class="h-sec">Galeria de fotos</h2><p class="lead">Painéis, quadros de comando e manutenções executadas pela nossa equipe. Clique em uma foto para ampliar.</p></div></div>
-      ${galeriaGrid()}
+      <div class="sec-head"><div><span class="eyebrow">Registro de campo</span><h2 class="h-sec">Galeria de fotos</h2><p class="lead">Fotos separadas por serviço, de obras e manutenções executadas pela nossa equipe. Clique em uma foto para ampliar.</p></div></div>
+      ${galeriasPorServico()}
     </div></section>`;
   },
 
