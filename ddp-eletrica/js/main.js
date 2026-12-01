@@ -19,9 +19,9 @@ const svcCard = s => `
   </a>`;
 
 const projCard = p => `
-  <div class="proj reveal" data-lb="${p.image}" data-cap="${esc(p.title + ' — ' + p.location)}">
+  <div class="proj reveal" data-lb="${p.image}" data-cap="${esc(p.title)}">
     <img src="${p.image}" alt="${esc(p.title)}" loading="lazy">
-    <div class="cap"><small>${p.service}</small><h3>${p.title}</h3><span>${p.location}</span></div>
+    <div class="cap"><small>${p.service}</small><h3>${p.title}</h3></div>
   </div>`;
 
 const certCard = c => `
