@@ -39,6 +39,8 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);bac
 header.nav.scrolled{box-shadow:0 8px 30px -18px rgba(11,31,58,.35);border-color:var(--line)}
 header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{display:flex;align-items:center;gap:12px}
+.logo-img{display:block;height:60px;width:auto}
+@media(max-width:600px){.logo-img{height:46px}}
 .logo-mark{width:44px;height:44px;border-radius:6px;background:var(--navy);display:grid;place-items:center}
 .logo-mark svg{width:20px;height:20px;fill:var(--amber)}
 .logo-txt b{display:block;font-family:Barlow,sans-serif;font-weight:800;font-size:22px;line-height:1;color:var(--navy)}

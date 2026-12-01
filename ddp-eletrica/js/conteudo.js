@@ -118,7 +118,8 @@ const SERVICES = [
       "img/manutencao/manutencao-v6.jpg",
       "img/manutencao/manutencao-v7.jpg",
       "img/manutencao/manutencao-v8.jpg",
-      "img/manutencao/manutencao-v9.jpg"
+      "img/manutencao/manutencao-v9.jpg",
+      "img/manutencao/manutencao-v10.jpg"
     ],
     card:"Atendimento programado e emergencial em todo o Tocantins.",
     topics:["Preventiva e corretiva","Termografia e medições","Relatório com fotos e checklist"],
