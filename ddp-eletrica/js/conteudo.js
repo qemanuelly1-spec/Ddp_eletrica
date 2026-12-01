@@ -6,7 +6,7 @@ const IMG = {
   instalacoes: CDN + "/4a3d7dbede73864f20d0f1b6fa42475a_generated_bbbd5c0a.png",
   paineis: CDN + "/3121a96db079abe050e23914f5c927e1_generated_638f4cb9.png",
   aterramento: CDN + "/539eba6b5c6010f1aefa8c9f6f356f5e_generated_7c05c43e.png",
-  manutencao: "img/manutencao/manutencao-3.jpg",
+  manutencao: CDN + "/a2e6372bd376a67fbb8255c693b3d24f_generated_6bbfaa5d.png",
   projetos: CDN + "/7cf218c863045402305dc1f4b7fbe6bf_generated_32bd643a.png",
   subestacao: CDN + "/7c67185db42fc98eb99d9953ffc6e9c2_generated_83a58687.png",
   agroindustria: CDN + "/2ed9fea50b7ca2695835a98cc302619a_generated_a6d368ee.png",
