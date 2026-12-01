@@ -44,7 +44,7 @@ const statsBand = () => `
 const aboutBlock = (withBtn=true) => `
   <section class="sec bg-light"><div class="wrap about">
     <div class="about-img reveal">
-      <img src="${IMG.equipe}" alt="Equipe da DDP Elétrica trabalhando em painel elétrico industrial" loading="lazy">
+      <div class="about-slides">${EQUIPE.map((src, i) => `<img src="${src}" alt="Equipe da DDP Elétrica trabalhando em campo" class="${i === 0 ? "on" : ""}" loading="lazy">`).join("")}</div>
       <div class="about-badge"><b>${anos}</b><span>ANOS DE MERCADO</span></div>
     </div>
     <div class="reveal">
@@ -429,6 +429,7 @@ function route(){
   if (key === "orcamento") { F.tipo = null; mountForm(params.get("servico")); }
   if (key === "projetos") bindFilters();
   startHeroCarousel();
+  startAboutCarousel();
   wire();
   window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
   const titles = {home:"DDP Elétrica | Subestações e Instalações Elétricas Industriais no Tocantins", sobre:"Sobre | DDP Elétrica", servicos:"Serviços | DDP Elétrica", projetos:"Projetos | DDP Elétrica", certificacoes:"Certificações | DDP Elétrica", contato:"Contato | DDP Elétrica", orcamento:"Solicitar Orçamento | DDP Elétrica"};
@@ -489,6 +490,19 @@ function startHeroCarousel(){
   };
   dots.forEach(d => d.onclick = () => { go(+d.dataset.slide); play(); });
   play();
+}
+
+/* Carrossel das fotos da equipe no bloco "Sobre a DDP Elétrica" (alterna a cada 5 s) */
+let aboutTimer;
+function startAboutCarousel(){
+  clearInterval(aboutTimer);
+  const slides = document.querySelectorAll(".about-slides img");
+  if (slides.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let cur = 0;
+  aboutTimer = setInterval(() => {
+    cur = (cur + 1) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle("on", i === cur));
+  }, 5000);
 }
 
 /* Lightbox com navegação entre as fotos da mesma página */

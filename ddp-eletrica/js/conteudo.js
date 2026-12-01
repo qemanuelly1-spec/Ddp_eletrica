@@ -17,6 +17,13 @@ const IMG = {
   ccm: CDN + "/59830cf04b21eba26f97e7eac4529dbd_generated_c3c67356.png"
 };
 
+/* Fotos da equipe trabalhando — alternam no bloco "Sobre a DDP Elétrica" */
+const EQUIPE = [
+  "img/sobre/equipe-1.jpg",
+  "img/sobre/equipe-2.jpg",
+  "img/sobre/equipe-3.jpg"
+];
+
 /* Galeria de fotos — usada na página Projetos, nas galerias dos serviços
    e no carrossel de fundo dos banners das páginas internas.
    Para adicionar uma foto: coloque o arquivo na pasta img/ e acrescente uma linha aqui. */
