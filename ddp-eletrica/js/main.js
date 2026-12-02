@@ -38,7 +38,7 @@ const statsBand = () => `
     <div class="stat"><b data-count="${anos}">0</b><span>Anos de mercado</span></div>
     <div class="stat"><b>Desde ${CONFIG.fundacao}</b><span>Desde a fundação</span></div>
     <div class="stat"><b>NR10 · NR35 · NR33</b><span>Normas de segurança atendidas</span></div>
-    <div class="stat"><b>TO e região</b><span>Área de atuação</span></div>
+    <div class="stat"><b>TO e diversos estados</b><span>Área de atuação</span></div>
   </div></div>`;
 
 const aboutBlock = (withBtn=true) => `
@@ -50,12 +50,12 @@ const aboutBlock = (withBtn=true) => `
     <div class="reveal">
       <span class="eyebrow">Sobre a DDP Elétrica</span>
       <h2 class="h-sec">Engenharia executada com método, do projeto à energização</h2>
-      <p>Fundada em ${CONFIG.fundacao}, a DDP Elétrica construiu sua trajetória executando obras industriais de grande porte no Tocantins, incluindo subestações de média e baixa tensão. Atuamos somente com mão de obra especializada — sem venda de materiais —, o que mantém nossa atuação técnica, independente e focada na qualidade da execução.</p>
+      <p>Fundada em ${CONFIG.fundacao}, a DDP Elétrica construiu sua trajetória executando obras industriais de grande porte no Tocantins e em diversos estados, incluindo subestações de média e baixa tensão. Atuamos somente com mão de obra especializada — sem venda de materiais —, o que mantém nossa atuação técnica, independente e focada na qualidade da execução.</p>
       <p>Nossa missão é entregar instalações seguras, documentadas e prontas para operar, com planejamento por etapas e comunicação direta com o cliente em cada fase da obra.</p>
       <ul class="checks">
         <li><span class="ck">${ic("check")}</span>Equipe própria e supervisão técnica em todas as obras</li>
         <li><span class="ck">${ic("check")}</span>Execução conforme NR10, NR35 e NR33</li>
-        <li><span class="ck">${ic("check")}</span>Atendimento à indústria e ao agronegócio em todo o Tocantins</li>
+        <li><span class="ck">${ic("check")}</span>Atendimento à indústria e ao agronegócio no Tocantins e em diversos estados</li>
         <li><span class="ck">${ic("check")}</span>Relatórios com fotos, checklist e pendências ao final de cada serviço</li>
       </ul>
       ${withBtn ? `<a href="#/sobre" class="btn btn-navy">Conhecer a empresa ${arrow}</a>` : ""}
@@ -75,13 +75,13 @@ const safetyBlock = () => `
     <div class="safety-strip reveal">
       <div>${ic("shield")}<span><b>Treinamentos anuais</b> para toda a equipe técnica</span></div>
       <div>${ic("hat")}<span><b>EPI e EPC adequados</b> em todas as frentes</span></div>
-      <div>${ic("clip")}<span><b>Procedimentos documentados</b> em Tocantins e região</span></div>
+      <div>${ic("clip")}<span><b>Procedimentos documentados</b> em todas as obras</span></div>
     </div>
   </div></section>`;
 
-/* Galeria de um serviço: até 10 fotos verticais (retrato 3:4) */
+/* Galeria de um serviço: até 12 fotos verticais (retrato 3:4); com 11 ou 12 fotos usa 4 por linha */
 const galeriaServico = s => `
-  <div class="gal">${s.gallery.slice(0, 10).map((g, i) => `<img src="${g}" alt="${esc(s.title)} — foto ${i + 1}" loading="lazy"${/planta/.test(g) ? ' class="planta"' : ""} data-lb="${g}" data-cap="${esc(s.title)}">`).join("")}</div>`;
+  <div class="gal${s.gallery.length > 10 ? " g12" : ""}">${s.gallery.slice(0, 12).map((g, i) => `<img src="${g}" alt="${esc(s.title)} — foto ${i + 1}" loading="lazy"${/planta/.test(g) ? ' class="planta"' : ""} data-lb="${g}" data-cap="${esc(s.title)}">`).join("")}</div>`;
 
 /* Página Projetos: uma galeria separada para cada serviço */
 const galeriasPorServico = () => SERVICES.filter(s => s.gallery && s.gallery.length).map(s => `
@@ -93,15 +93,18 @@ const galeriasPorServico = () => SERVICES.filter(s => s.gallery && s.gallery.len
     ${galeriaServico(s)}
   </div>`).join("");
 
-/* Banner das páginas internas: carrossel de fundo com as fotos da GALERIA */
-const pageHero = (eyebrow, title, text, img, crumb) => `
+/* Banner das páginas internas: carrossel de fundo.
+   Páginas de serviço passam as fotos da própria galeria (fotos); as demais usam a GALERIA geral. */
+const pageHero = (eyebrow, title, text, img, crumb, fotos) => {
+  const lista = fotos && fotos.length ? fotos : GALERIA.map(g => g.src);
+  return `
   <section class="phero grid-bg">
     <div class="phero-slides" aria-hidden="true">
-      ${GALERIA.map((g, i) => `<img src="${g.src}" alt="" class="${i === 0 ? "on" : ""}" ${i ? 'loading="lazy"' : ""}>`).join("")}
+      ${lista.map((src, i) => `<img src="${src}" alt="" class="${i === 0 ? "on" : ""}" ${i ? 'loading="lazy"' : ""}>`).join("")}
     </div>
-    <div class="phero-dots" role="tablist" aria-label="Fotos do banner">
-      ${GALERIA.map((g, i) => `<button type="button" class="${i === 0 ? "on" : ""}" data-slide="${i}" aria-label="Foto ${i + 1}"></button>`).join("")}
-    </div>
+    ${lista.length > 1 ? `<div class="phero-dots" role="tablist" aria-label="Fotos do banner">
+      ${lista.map((src, i) => `<button type="button" class="${i === 0 ? "on" : ""}" data-slide="${i}" aria-label="Foto ${i + 1}"></button>`).join("")}
+    </div>` : ""}
     <div class="wrap">
       ${crumb ? `<div class="crumb">${crumb}</div>` : ""}
       <span class="eyebrow">${eyebrow}</span>
@@ -109,6 +112,7 @@ const pageHero = (eyebrow, title, text, img, crumb) => `
       ${text ? `<p>${text}</p>` : ""}
     </div>
   </section>`;
+};
 
 /* =========================================================
    PÁGINAS
@@ -120,9 +124,9 @@ const PAGES = {
       <div class="grid-bg"></div>
       <div class="wrap">
         <div>
-          <span class="eyebrow">Serviços elétricos industriais · Tocantins</span>
-          <h1>Soluções elétricas industriais com <em>segurança e precisão</em></h1>
-          <p>Há ${anos} anos executando subestações, painéis e infraestrutura elétrica para a indústria e o agronegócio no Tocantins.</p>
+          <span class="eyebrow">Serviços elétricos industriais · Tocantins e diversos estados</span>
+          <h1>Soluções elétricas industriais com <em>segurança · eficiência · proteção</em></h1>
+          <p>Há ${anos} anos executando subestações, painéis e infraestrutura elétrica para a indústria e o agronegócio no Tocantins e em diversos estados.</p>
           <div class="ctas">
             <a href="#/orcamento" class="btn btn-amber">Solicitar orçamento ${arrow}</a>
             <a href="#/servicos" class="btn btn-ghost">Conheça nossos serviços</a>
@@ -131,7 +135,7 @@ const PAGES = {
         <div class="ficha">
           <h4>${ic("shield")} Ficha técnica</h4>
           <div><span>Fundação</span><b>${CONFIG.fundacao}</b></div>
-          <div><span>Atuação</span><b>Tocantins e região</b></div>
+          <div><span>Atuação</span><b>Tocantins e diversos estados</b></div>
           <div><span>Normas</span><b>NR10 · NR35 · NR33</b></div>
         </div>
       </div>
@@ -155,7 +159,7 @@ const PAGES = {
     </div></section>
     <section class="sec bg-light"><div class="wrap">
       <div class="sec-head">
-        <div><span class="eyebrow">Obras executadas</span><h2 class="h-sec">Projetos realizados</h2><p class="lead">Obras industriais e agroindustriais executadas no Tocantins, com registro fotográfico de cada etapa.</p></div>
+        <div><span class="eyebrow">Obras executadas</span><h2 class="h-sec">Projetos realizados</h2><p class="lead">Obras industriais e agroindustriais executadas no Tocantins e em diversos estados, com registro fotográfico de cada etapa.</p></div>
         <a class="link-arrow" href="#/projetos">Ver galeria completa ${arrow}</a>
       </div>
       <div class="proj-grid">${PROJECTS.map(projCard).join("")}</div>
@@ -165,17 +169,19 @@ const PAGES = {
       <div class="cl-grid">
         <div class="cl"><img src="img/clientes/11823c15-539f-4ad1-afdd-56b33feb2251.webp" alt="Fazendão Agronegócio" loading="lazy" class="cl-logo"></div>
         <div class="cl"><img src="img/clientes/5cda20b9-db7f-455b-aa05-f5d54c7817b2.webp" alt="Ouro Safra" loading="lazy" class="cl-logo sq"></div>
-        <div class="cl dash">OUTRAS INDÚSTRIAS DO TOCANTINS</div>
+        <div class="cl cl-nome"><b>CJL</b></div>
+        <div class="cl cl-nome"><b>SERRANA</b><small>DO AGRO</small></div>
+        <div class="cl dash">OUTRAS INDÚSTRIAS DO TOCANTINS E DE OUTROS ESTADOS</div>
       </div>
     </div></section>`,
 
-  sobre: () => pageHero("Institucional", "Desde " + CONFIG.fundacao + " energizando a indústria do Tocantins", "Mão de obra especializada em instalações elétricas industriais, subestações e manutenção, com equipe própria e segurança como pré-requisito.", IMG.equipe, `<a href="#/">Início</a> / Sobre`)
+  sobre: () => pageHero("Institucional", "Desde " + CONFIG.fundacao + " energizando a indústria do Tocantins e de diversos estados", "Mão de obra especializada em instalações elétricas industriais, subestações e manutenção, com equipe própria e segurança como pré-requisito.", IMG.equipe, `<a href="#/">Início</a> / Sobre`)
     + statsBand() + aboutBlock(false) + `
     <section class="sec"><div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">Nossos pilares</span><h2 class="h-sec">Missão, visão e valores</h2></div></div>
       <div class="cards">
         <div class="card reveal"><div class="ic">${ic("zap")}</div><h3>Missão</h3><p>Entregar instalações elétricas seguras, documentadas e prontas para operar, com planejamento por etapas e comunicação direta com o cliente.</p></div>
-        <div class="card reveal"><div class="ic">${ic("factory")}</div><h3>Visão</h3><p>Ser referência em serviços elétricos industriais no Tocantins, competindo em qualidade e segurança com as grandes empresas do setor.</p></div>
+        <div class="card reveal"><div class="ic">${ic("factory")}</div><h3>Visão</h3><p>Ser referência em serviços elétricos industriais no Tocantins e nas demais regiões onde atuamos, competindo em qualidade e segurança com as grandes empresas do setor.</p></div>
         <div class="card reveal"><div class="ic">${ic("shield")}</div><h3>Valores</h3><p>Segurança em primeiro lugar, transparência técnica, cumprimento de prazos e respeito às normas e às pessoas em cada obra.</p></div>
       </div>
     </div></section>` + safetyBlock(),
@@ -186,7 +192,7 @@ const PAGES = {
   servico: (slug) => {
     const s = SERVICES.find(x => x.slug === slug);
     if (!s) return PAGES.servicos();
-    return pageHero("Serviço", s.title, s.summary, s.image, `<a href="#/">Início</a> / <a href="#/servicos">Serviços</a> / ${s.short}`) + `
+    return pageHero("Serviço", s.title, s.summary, s.image, `<a href="#/">Início</a> / <a href="#/servicos">Serviços</a> / ${s.short}`, s.gallery) + `
     <section class="sec"><div class="wrap svc">
       <div class="svc-body">
         ${s.description.map(p => `<p>${p}</p>`).join("")}
@@ -212,7 +218,7 @@ const PAGES = {
 
   projetos: () => {
     const cats = ["Todos", ...new Set(PROJECTS.map(p => p.service))];
-    return pageHero("Obras executadas", "Projetos realizados", "Obras industriais e agroindustriais executadas no Tocantins, com registro fotográfico de cada etapa.", IMG.subestacao, `<a href="#/">Início</a> / Projetos`) + `
+    return pageHero("Obras executadas", "Projetos realizados", "Obras industriais e agroindustriais executadas no Tocantins e em diversos estados, com registro fotográfico de cada etapa.", IMG.subestacao, `<a href="#/">Início</a> / Projetos`) + `
     <section class="sec bg-light"><div class="wrap">
       <div class="filters" id="filters">${cats.map((c,i) => `<button class="${i?'':'on'}" data-f="${c}">${c}</button>`).join("")}</div>
       <div class="proj-grid" id="pgrid">${PROJECTS.map(projCard).join("")}</div>
@@ -226,12 +232,12 @@ const PAGES = {
   certificacoes: () => pageHero("Documentação técnica", "Certificações e conformidade", "Certificados de treinamento e documentação das normas atendidas, disponíveis para consulta de clientes e órgãos fiscalizadores.", null, `<a href="#/">Início</a> / Certificações`) + `
     <section class="sec"><div class="wrap"><div class="cert-grid">${CERTS.map(certCard).join("")}</div></div></section>` + safetyBlock(),
 
-  contato: () => pageHero("Contato", "Fale com a DDP Elétrica", "Atendimento em Tocantins e região, de segunda a sexta, das 7h às 18h.", null, `<a href="#/">Início</a> / Contato`) + `
+  contato: () => pageHero("Contato", "Fale com a DDP Elétrica", "Atendimento no Tocantins e demais regiões, de segunda a sexta, das 7h às 18h.", null, `<a href="#/">Início</a> / Contato`) + `
     <section class="sec"><div class="wrap">
       <div class="contact-grid">
         <div class="cbox reveal"><div class="ic">${ic("chat")}</div><h3>WhatsApp</h3><p>Resposta rápida para orçamentos e chamados de manutenção.</p><a class="v" data-wa target="_blank" rel="noopener" href="#">${CONFIG.telefone}</a></div>
         <div class="cbox reveal"><div class="ic">${ic("mail")}</div><h3>E-mail</h3><p>Envio de documentos, propostas e solicitações formais.</p><a class="v" href="mailto:${CONFIG.email}">${CONFIG.email}</a></div>
-        <div class="cbox reveal"><div class="ic">${ic("pin")}</div><h3>Atuação</h3><p>Sede em Palmas, com atendimento em todo o Tocantins e região.</p><span class="v" style="display:block;margin-top:14px;font-weight:600;color:var(--navy)">Palmas – TO</span></div>
+        <div class="cbox reveal"><div class="ic">${ic("pin")}</div><h3>Atuação</h3><p>Sede em Palmas, com atendimento no Tocantins e em diversos estados.</p><span class="v" style="display:block;margin-top:14px;font-weight:600;color:var(--navy)">Palmas – TO</span></div>
       </div>
       <div style="text-align:center;margin-top:56px"><a href="#/orcamento" class="btn btn-amber">Solicitar orçamento ${arrow}</a></div>
     </div></section>`,
@@ -246,7 +252,7 @@ const PAGES = {
           <dt>3. Proposta</dt><dd style="margin:0">Você recebe o orçamento com etapas, prazo e condições de execução.</dd></dl>
         </div>
         <div class="abox"><h5>${ic("shield")} Dados protegidos</h5><p>Seus dados são usados apenas para elaborar a proposta. Plantas, listas de equipamentos e cartão CNPJ são enviados direto na conversa com a equipe responsável.</p></div>
-        <div class="abox dark"><h4>Prefere falar direto?</h4><p>Atendimento em Tocantins e região, segunda a sexta, das 7h às 18h.</p><a data-wa target="_blank" rel="noopener" href="#">${ic("chat")} ${CONFIG.telefone}</a></div>
+        <div class="abox dark"><h4>Prefere falar direto?</h4><p>Atendimento no Tocantins e demais regiões, segunda a sexta, das 7h às 18h.</p><a data-wa target="_blank" rel="noopener" href="#">${ic("chat")} ${CONFIG.telefone}</a></div>
       </aside>
     </div></section>`
 };
@@ -286,7 +292,7 @@ function formStep2(preSvc){
         ${fld("nome","Nome completo *",'required autocomplete="name"',"","full")}
         ${fld("telefone","Telefone / WhatsApp *",'required inputmode="tel" placeholder="(63) 99999-9999" autocomplete="tel"')}
         ${pj ? fld("razao","Razão social *","required") : fld("emailc","E-mail",'type="email" autocomplete="email"')}
-        ${pj ? fld("cnpj","CNPJ *",'required inputmode="numeric" placeholder="00.000.000/0000-00"') : ""}
+        ${pj ? fld("cnpj","CNPJ (opcional)",'inputmode="numeric" placeholder="00.000.000/0000-00"') : ""}
       </div>
       <div class="fgroup"><h6>Endereço da obra</h6>
         <div class="row">
@@ -373,7 +379,6 @@ function mountForm(preSvc){
       card.querySelectorAll("[required]").forEach(el => {
         let valid = el.value.trim() !== "";
         if (el.id === "telefone") valid = el.value.replace(/\D/g,"").length >= 10;
-        if (el.id === "cnpj") valid = el.value.replace(/\D/g,"").length === 14;
         if (el.id === "cep") valid = el.value.replace(/\D/g,"").length === 8;
         el.closest(".fld").classList.toggle("err", !valid);
         if (!valid) { ok = false; first = first || el; }
@@ -386,7 +391,7 @@ function mountForm(preSvc){
       L.push("*Nova solicitação de orçamento – Site DDP Elétrica*", "");
       L.push("*Tipo:* " + (F.tipo === "PJ" ? "Pessoa Jurídica" : "Pessoa Física"));
       L.push("*Nome:* " + v("nome"));
-      if (F.tipo === "PJ") { L.push("*Empresa:* " + v("razao")); L.push("*CNPJ:* " + v("cnpj")); }
+      if (F.tipo === "PJ") { L.push("*Empresa:* " + v("razao")); if (v("cnpj")) L.push("*CNPJ:* " + v("cnpj")); }
       L.push("*Telefone:* " + v("telefone"));
       if (v("emailc")) L.push("*E-mail:* " + v("emailc"));
       L.push("*Endereço:* " + v("rua") + ", " + v("numero") + " – " + v("bairro") + ", " + v("cidade") + "/" + v("uf") + " – CEP " + v("cep"));
