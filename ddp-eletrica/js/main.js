@@ -79,9 +79,9 @@ const safetyBlock = () => `
     </div>
   </div></section>`;
 
-/* Galeria de um serviço: até 12 fotos verticais (retrato 3:4); com 11 ou 12 fotos usa 4 por linha */
+/* Galeria de um serviço: até 16 fotos verticais (retrato 3:4); com mais de 10 fotos usa 4 por linha */
 const galeriaServico = s => `
-  <div class="gal${s.gallery.length > 10 ? " g12" : ""}">${s.gallery.slice(0, 12).map((g, i) => `<img src="${g}" alt="${esc(s.title)} — foto ${i + 1}" loading="lazy"${/planta/.test(g) ? ' class="planta"' : ""} data-lb="${g}" data-cap="${esc(s.title)}">`).join("")}</div>`;
+  <div class="gal${s.gallery.length > 10 ? " g12" : ""}">${s.gallery.slice(0, 16).map((g, i) => `<img src="${g}" alt="${esc(s.title)} — foto ${i + 1}" loading="lazy"${/planta/.test(g) ? ' class="planta"' : ""} data-lb="${g}" data-cap="${esc(s.title)}">`).join("")}</div>`;
 
 /* Página Projetos: uma galeria separada para cada serviço */
 const galeriasPorServico = () => SERVICES.filter(s => s.gallery && s.gallery.length).map(s => `
@@ -124,8 +124,8 @@ const PAGES = {
       <div class="grid-bg"></div>
       <div class="wrap">
         <div>
-          <span class="eyebrow">Serviços elétricos industriais · Tocantins e diversos estados</span>
-          <h1>Soluções elétricas industriais com <em>segurança · eficiência · proteção</em></h1>
+          <span class="eyebrow hero-eyebrow">Serviços elétricos industriais · Tocantins e diversos estados</span>
+          <h1>Soluções elétricas industriais com <em>segurança, eficiência, proteção</em></h1>
           <p>Há ${anos} anos executando subestações, painéis e infraestrutura elétrica para a indústria e o agronegócio no Tocantins e em diversos estados.</p>
           <div class="ctas">
             <a href="#/orcamento" class="btn btn-amber">Solicitar orçamento ${arrow}</a>

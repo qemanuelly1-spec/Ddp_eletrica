@@ -28,15 +28,15 @@ const EQUIPE = [
    e no carrossel de fundo dos banners das páginas internas.
    Para adicionar uma foto: coloque o arquivo na pasta img/ e acrescente uma linha aqui. */
 const GALERIA = [
-  { src:"img/manutencao/manutencao-1.jpg", legenda:"Chaves seccionadoras e barramentos de distribuição" },
-  { src:"img/manutencao/manutencao-2.jpg", legenda:"Régua de bornes e cabeamento de comando identificado" },
-  { src:"img/manutencao/manutencao-3.jpg", legenda:"Painel de inversores de frequência em operação" },
-  { src:"img/manutencao/manutencao-4.jpg", legenda:"Painel de comando com soft starters e contatores" },
-  { src:"img/manutencao/manutencao-5.jpg", legenda:"Quadro de comando de motores com soft starter" },
-  { src:"img/manutencao/manutencao-6.jpg", legenda:"Painel sinótico de controle de silos e transportadores" },
-  { src:"img/manutencao/manutencao-7.jpg", legenda:"Porta de painel com sinaleiros e botoeiras de comando" },
-  { src:"img/manutencao/manutencao-8.jpg", legenda:"Seccionadoras e barramentos em painel de força" },
-  { src:"img/manutencao/manutencao-9.jpg", legenda:"Painel de força e comando com soft starters" }
+  { src:"img/subestacoes/subestacoes-v4.jpg", legenda:"Transformador a seco em subestação abrigada" },
+  { src:"img/paineis/paineis-v2.jpg", legenda:"CCM aberto com disjuntores e contatores" },
+  { src:"img/instalacoes/instalacoes-v1.jpg", legenda:"Infraestrutura elétrica em unidade industrial" },
+  { src:"img/manutencao/manutencao-p061.jpg", legenda:"Sala elétrica com fileira de CCMs" },
+  { src:"img/subestacoes/subestacoes-se009.jpg", legenda:"Subestação cercada junto à unidade industrial" },
+  { src:"img/paineis/paineis-v5.jpg", legenda:"Painel de comando com soft starters" },
+  { src:"img/aterramento/aterramento-v10-recorte.jpg", legenda:"Subestação com medição de resistividade do solo" },
+  { src:"img/manutencao/manutencao-p062.jpg", legenda:"Soft starters WEG instalados" },
+  { src:"img/subestacoes/subestacoes-v1.jpg", legenda:"Cabine de medição abrigada concluída" }
 ];
 const G = n => GALERIA[n - 1].src;
 /* GALERIAS DOS SERVIÇOS
@@ -61,7 +61,7 @@ const SERVICES = [
     summary:"Execução completa de instalações elétricas para indústrias, armazéns e agroindústrias: eletrocalhas, leitos, eletrodutos, cabeamento de força e comando e iluminação industrial, sempre conforme as normas técnicas.",
     description:["A DDP Elétrica executa a instalação elétrica industrial do início ao fim: do lançamento de eletrocalhas, leitos e eletrodutos ao cabeamento de força e comando, montagem de quadros e iluminação industrial. Cada etapa é acompanhada por supervisão técnica própria e segue as normas técnicas brasileiras, com identificação de circuitos, ensaios e organização da documentação para a operação e a manutenção da planta.","Atuamos em indústrias, armazéns, agroindústrias e unidades de armazenagem de grãos, em obras novas e em ampliações de instalações em operação — sempre com planejamento de execução por etapas para não interromper a produção."],
     steps:["Visita técnica e levantamento das necessidades da planta","Planejamento de execução por etapas de obra","Infraestrutura: eletrocalhas, leitos, eletrodutos e caixas","Cabeamento de força e comando com identificação e ensaios","Iluminação industrial, quadros e comissionamento final"] },
-  { slug:"subestacoes", title:"Subestações de Média e Baixa Tensão", short:"Subestações", icon:"zap", image:"img/subestacoes/subestacoes-v9.jpg",
+  { slug:"subestacoes", title:"Subestações de Média e Baixa Tensão", short:"Subestações", icon:"zap", image:"img/subestacoes/card-subestacoes-hd.jpg",
     gallery:[
       "img/subestacoes/subestacoes-v1.jpg",
       "img/subestacoes/subestacoes-se009.jpg",
@@ -74,14 +74,16 @@ const SERVICES = [
       "img/subestacoes/subestacoes-v9.jpg",
       "img/subestacoes/subestacoes-v10.jpg",
       "img/subestacoes/subestacoes-v11.jpg",
-      "img/subestacoes/subestacoes-v12.jpg"
+      "img/subestacoes/subestacoes-v12.jpg",
+      "img/subestacoes/subestacoes-v13.jpg",
+      "img/subestacoes/subestacoes-v14.jpg"
     ],
     card:"Obras de grande porte para a indústria e o agronegócio.",
     topics:["Montagem eletromecânica","Padrões da concessionária","Acompanhamento da energização"],
     summary:"Montagem e instalação de subestações de média e baixa tensão, incluindo a execução da malha de aterramento e a instalação dos equipamentos, com obras de grande porte para o setor industrial e o agronegócio, seguindo os padrões da concessionária e as normas de segurança.",
     description:["Montagem e instalação de subestações de média e baixa tensão para indústrias e o agronegócio, incluindo obras de grande porte. A execução segue os padrões da concessionária local e as normas de segurança, com atenção à estrutura de apoio, à execução da malha de aterramento, à instalação dos equipamentos, à proteção e aos ensaios de energização.","A equipe da DDP Elétrica atua na montagem eletromecânica, na interligação de transformadores e cubículos, na instalação de painéis de proteção e medição e no acompanhamento da energização junto à concessionária."],
     steps:["Análise da demanda e definição da configuração da subestação","Montagem eletromecânica de estruturas, cubículos e transformadores","Execução da malha de aterramento, proteção e interligações de média e baixa tensão","Ensaios, comissionamento e checklist de segurança","Acompanhamento da energização junto à concessionária"] },
-  { slug:"paineis-eletricos", title:"Montagem de Painéis Elétricos", short:"Painéis Elétricos", icon:"circuit", image:"img/paineis/paineis-v2.jpg",
+  { slug:"paineis-eletricos", title:"Montagem de Painéis Elétricos", short:"Painéis Elétricos", icon:"circuit", image:"img/paineis/card-paineis-2.jpg",
     gallery:[
       "img/paineis/paineis-v1.jpg",
       "img/paineis/paineis-v2.jpg",
@@ -102,13 +104,13 @@ const SERVICES = [
   { slug:"aterramento-spda", title:"Aterramento e SPDA", short:"Aterramento e SPDA", icon:"shield", image:"img/aterramento/card-aterramento.jpg",
     gallery:[
       "img/aterramento/aterramento-v1.jpg",
-      "img/aterramento/aterramento-v2.jpg",
-      "img/aterramento/aterramento-v4.jpg",
+      "img/aterramento/aterramento-v2-recorte.jpg",
+      "img/aterramento/aterramento-v4-recorte.jpg",
       "img/aterramento/aterramento-v6.jpg",
-      "img/aterramento/aterramento-v7.jpg",
+      "img/aterramento/aterramento-v7-recorte.jpg",
       "img/aterramento/aterramento-v8.jpg",
       "img/aterramento/aterramento-v9.jpg",
-      "img/aterramento/aterramento-v10.jpg"
+      "img/aterramento/aterramento-v10-recorte.jpg"
     ],
     card:"Proteção de pessoas, equipamentos e instalações.",
     topics:["Malha de aterramento","Para-raios: captores e descidas","Medição de resistência"],
@@ -117,16 +119,18 @@ const SERVICES = [
     steps:["Avaliação do solo e definição do dimensionamento","Execução da malha de aterramento, hastes e equipamentos","Instalação de captores, descidas e equipotencialização","Medição de resistência de aterramento","Relatório técnico com resultados, laudos e ART quando aplicável"] },
    { slug:"manutencao-eletrica", title:"Manutenção Preventiva e Corretiva", short:"Manutenção", icon:"wrench", image:IMG.manutencao,
     gallery:[
-      "img/manutencao/manutencao-v1.jpg",
-      "img/manutencao/manutencao-v2.jpg",
-      "img/manutencao/manutencao-v3.jpg",
-      "img/manutencao/manutencao-v4.jpg",
+      "img/manutencao/manutencao-p074.jpg",
+      "img/manutencao/manutencao-p026.jpg",
+      "img/manutencao/manutencao-p031.jpg",
+      "img/manutencao/manutencao-p028.jpg",
       "img/manutencao/manutencao-v5.jpg",
       "img/manutencao/manutencao-v6.jpg",
-      "img/manutencao/manutencao-v7.jpg",
-      "img/manutencao/manutencao-v8.jpg",
+      "img/manutencao/manutencao-p061.jpg",
+      "img/manutencao/manutencao-p062.jpg",
       "img/manutencao/manutencao-v9.jpg",
-      "img/manutencao/manutencao-v10.jpg"
+      "img/manutencao/manutencao-v10.jpg",
+      "img/manutencao/manutencao-v11-logo.jpg",
+      "img/manutencao/manutencao-v12-logo.jpg"
     ],
     card:"Atendimento programado e emergencial no Tocantins e em diversos estados.",
     topics:["Preventiva e corretiva","Termografia e medições","Relatórios técnicos, laudos e ART"],
@@ -148,7 +152,7 @@ const SERVICES = [
 ];
 
 const PROJECTS = [
-  { title:"Subestação com cabine metálica blindada", service:"Subestações", slug:"subestacoes", image:"img/projetos/subestacao-1500kva.jpg", description:"Montagem eletromecânica completa da subestação, com cubículos de média tensão, transformador e interligações de baixa tensão." },
+  { title:"Subestação com cabine metálica blindada", service:"Subestações", slug:"subestacoes", image:"img/subestacoes/card-subestacoes-hd.jpg", description:"Montagem eletromecânica completa da subestação, com cubículos de média tensão, transformador e interligações de baixa tensão." },
   { title:"Infraestrutura elétrica de armazém de grãos", service:"Instalações Industriais", slug:"instalacoes-eletricas-industriais", image:"img/projetos/armazem-graos.jpg", description:"Eletrocalhas, leitos, cabeamento de força e comando e iluminação industrial para ampliação da capacidade de armazenagem." },
   { title:"Painel de banco de capacitores", service:"Painéis Elétricos", slug:"paineis-eletricos", image:"img/projetos/banco-capacitores.jpg", description:"Montagem de painel de correção de fator de potência com identificação de circuitos e testes antes da energização." },
   { title:"Iluminação predial com LED embutido", service:"Instalações Industriais", slug:"instalacoes-eletricas-industriais", image:"img/projetos/iluminacao.jpg", description:"Substituição por luminárias LED de alta eficiência, com novos circuitos, quadros de iluminação e comissionamento." },
