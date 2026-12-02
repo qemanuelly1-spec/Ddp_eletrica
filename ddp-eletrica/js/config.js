@@ -2,9 +2,9 @@
    CONFIGURAÇÕES — EDITE AQUI
    ========================================================= */
 const CONFIG = {
-  whatsapp: "5562992161234",          // DDI + DDD + número, só dígitos (WhatsApp do Geraldo)
-  telefone: "(63) 99999-9999",        // como aparece no site
-  email: "contato@ddpeletrica.com.br",
+  whatsapp: "5563992882415",          // DDI + DDD + número, só dígitos (WhatsApp da DDP)
+  telefone: "(63) 99288-2415",        // como aparece no site
+  email: "ddpeletrica-to@hotmail.com",
   site: "https://ddpeletrica.com.br",
   fundacao: 2011,
   anosDeMercado: 16                   // atualize todo ano
