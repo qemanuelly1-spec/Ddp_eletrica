@@ -1,0 +1,33 @@
+# Segurança do site ddpeletrica.com.br (Hostinger / LiteSpeed)
+
+# Não listar o conteúdo de pastas sem index.html
+Options -Indexes
+
+# Bloquear arquivos ocultos (.git, .env, .htaccess...) e arquivos internos do projeto
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # .well-known fica liberado: a Hostinger usa essa pasta para renovar o cadeado (SSL)
+  RewriteRule (^|/)\.(?!well-known/) - [F]
+  RewriteRule ^LEIA-ME\.txt$ - [F,NC]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Impede que o navegador "adivinhe" o tipo de arquivo
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Impede que outro site coloque o nosso dentro de uma moldura (golpe de clique)
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # Envia só o domínio (não a página inteira) quando o visitante clica num link externo
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Desliga recursos do navegador que o site não usa
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+  # Fontes que o site pode carregar. Se adicionar um serviço externo novo
+  # (ex.: Google Maps, YouTube, outro CDN), inclua o endereço dele aqui.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https://media.base44.com; connect-src 'self' https://viacep.com.br; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://wa.me; object-src 'none'; upgrade-insecure-requests"
+
+  # Avisa o navegador para sempre usar https neste site (só é enviado em conexões https)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+</IfModule>
