@@ -156,7 +156,7 @@ section.sec{padding:112px 0}
 /* clients */
 .clients{padding:64px 0;border-top:1px solid var(--line)}
 .clients .eyebrow{text-align:center;color:var(--muted);margin-bottom:28px;font-size:14px}
-.cl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .cl-grid .cl.dash{grid-column:1/-1;height:64px}
 .cl{height:112px;border:1px solid var(--line);background:#fff;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;gap:12px;color:#9AA3AF;transition:.25s}
 .cl:hover{color:var(--navy)}

@@ -169,8 +169,10 @@ const PAGES = {
       <div class="cl-grid">
         <div class="cl"><img src="img/clientes/11823c15-539f-4ad1-afdd-56b33feb2251.webp" alt="Fazendão Agronegócio" loading="lazy" class="cl-logo"></div>
         <div class="cl"><img src="img/clientes/5cda20b9-db7f-455b-aa05-f5d54c7817b2.webp" alt="Ouro Safra" loading="lazy" class="cl-logo sq"></div>
-        <div class="cl cl-nome"><b>CJL</b></div>
-        <div class="cl cl-nome"><b>SERRANA</b><small>DO AGRO</small></div>
+        <div class="cl"><img src="img/clientes/cjl.png" alt="Armazenadora CJL" loading="lazy" class="cl-logo sq"></div>
+        <div class="cl"><img src="img/clientes/serrana-agro.png" alt="Serrana Agro" loading="lazy" class="cl-logo"></div>
+        <div class="cl"><img src="img/clientes/uniggel.png" alt="Uniggel" loading="lazy" class="cl-logo"></div>
+        <div class="cl"><img src="img/clientes/graos-perinelli.png" alt="Armazém Grãos Perinelli" loading="lazy" class="cl-logo sq"></div>
         <div class="cl dash">OUTRAS INDÚSTRIAS DO TOCANTINS E DE OUTROS ESTADOS</div>
       </div>
     </div></section>`,
