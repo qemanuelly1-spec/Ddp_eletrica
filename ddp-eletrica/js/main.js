@@ -186,7 +186,7 @@ const PAGES = {
       </div>
     </div></section>` + safetyBlock(),
 
-  servicos: () => pageHero("Serviços", "Soluções completas em elétrica industrial", "Da infraestrutura à energização: conheça cada frente de atuação da DDP Elétrica.", IMG.instalacoes, `<a href="#/">Início</a> / Serviços`)
+  servicos: () => pageHero("Serviços", "Soluções completas em elétrica industrial", "Da infraestrutura, energização e sistema operacional: conheça cada frente de atuação da DDP Elétrica.", IMG.instalacoes, `<a href="#/">Início</a> / Serviços`)
     + `<section class="sec"><div class="wrap"><div class="cards">${SERVICES.map(svcCard).join("")}</div></div></section>`,
 
   servico: (slug) => {

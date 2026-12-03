@@ -20,8 +20,12 @@ const IMG = {
 /* Fotos da equipe trabalhando — alternam no bloco "Sobre a DDP Elétrica" */
 const EQUIPE = [
   "img/sobre/equipe-1.jpg",
-  "img/sobre/equipe-2.jpg",
-  "img/sobre/equipe-3.jpg"
+  "img/sobre/sobre-01.jpg",
+  "img/sobre/sobre-02.jpg",
+  "img/sobre/sobre-03.jpg",
+  "img/sobre/sobre-04.jpg",
+  "img/sobre/sobre-05.jpg",
+  "img/sobre/sobre-06.jpg"
 ];
 
 /* Galeria de fotos — usada na página Projetos, nas galerias dos serviços
@@ -32,7 +36,7 @@ const GALERIA = [
   { src:"img/paineis/paineis-v2.jpg", legenda:"CCM aberto com disjuntores e contatores" },
   { src:"img/instalacoes/instalacoes-v1.jpg", legenda:"Infraestrutura elétrica em unidade industrial" },
   { src:"img/manutencao/manutencao-p061.jpg", legenda:"Sala elétrica com fileira de CCMs" },
-  { src:"img/subestacoes/subestacoes-se009.jpg", legenda:"Subestação cercada junto à unidade industrial" },
+  { src:"img/subestacoes/subestacoes-se004.jpg", legenda:"Posto de transformação em área cercada" },
   { src:"img/paineis/paineis-v5.jpg", legenda:"Painel de comando com soft starters" },
   { src:"img/aterramento/aterramento-v10-recorte.jpg", legenda:"Subestação com medição de resistividade do solo" },
   { src:"img/manutencao/manutencao-p062.jpg", legenda:"Soft starters WEG instalados" },
@@ -48,13 +52,18 @@ const G = n => GALERIA[n - 1].src;
    Serviço com gallery:[] (sem fotos) não mostra galeria nenhuma. */
 
 const SERVICES = [
-  { slug:"instalacoes-eletricas-industriais", title:"Instalações Elétricas Industriais", short:"Instalações Industriais", icon:"factory", image:"img/instalacoes/instalacoes-v1.jpg",
+  { slug:"instalacoes-eletricas-industriais", title:"Instalações Elétricas Industriais", short:"Instalações Industriais", icon:"factory", image:"img/sobre/sobre-02.jpg",
     gallery:[
       "img/instalacoes/instalacoes-v1.jpg",
       "img/instalacoes/instalacoes-v2.jpg",
       "img/instalacoes/instalacoes-v3.jpg",
       "img/instalacoes/instalacoes-v4.jpg",
-      "img/instalacoes/instalacoes-v5.jpg"
+      "img/instalacoes/instalacoes-v5.jpg",
+      "img/instalacoes/instalacoes-armazem.jpg",
+      "img/instalacoes/instalacoes-secador.jpg",
+      "img/instalacoes/instalacoes-passarela.jpg",
+      "img/instalacoes/instalacoes-equipe.jpg",
+      "img/instalacoes/instalacoes-sala-eletrica.jpg"
     ],
     card:"Instalação completa para indústrias, armazéns e agroindústrias.",
     topics:["Eletrocalhas, leitos e eletrodutos","Cabeamento de força e comando","Iluminação industrial"],
@@ -64,19 +73,19 @@ const SERVICES = [
   { slug:"subestacoes", title:"Subestações de Média e Baixa Tensão", short:"Subestações", icon:"zap", image:"img/subestacoes/card-subestacoes-hd.jpg",
     gallery:[
       "img/subestacoes/subestacoes-v1.jpg",
-      "img/subestacoes/subestacoes-se009.jpg",
+      "img/subestacoes/subestacoes-se004.jpg",
       "img/subestacoes/subestacoes-v3.jpg",
       "img/subestacoes/subestacoes-v4.jpg",
-      "img/subestacoes/subestacoes-v5.jpg",
+      "img/subestacoes/subestacoes-vista-alto.jpg",
       "img/subestacoes/subestacoes-v6.jpg",
       "img/subestacoes/subestacoes-v7.jpg",
       "img/subestacoes/subestacoes-v8.jpg",
-      "img/subestacoes/subestacoes-v9.jpg",
-      "img/subestacoes/subestacoes-v10.jpg",
-      "img/subestacoes/subestacoes-v11.jpg",
-      "img/subestacoes/subestacoes-v12.jpg",
-      "img/subestacoes/subestacoes-v13.jpg",
-      "img/subestacoes/subestacoes-v14.jpg"
+      "img/subestacoes/subestacoes-passarela.jpg",
+      "img/subestacoes/subestacoes-v11-logo.jpg",
+      "img/subestacoes/subestacoes-v13-logo.jpg",
+      "img/subestacoes/subestacoes-se027.jpg",
+      "img/subestacoes/subestacoes-se026.jpg",
+      "img/subestacoes/subestacoes-se050.jpg"
     ],
     card:"Obras de grande porte para a indústria e o agronegócio.",
     topics:["Montagem eletromecânica","Padrões da concessionária","Acompanhamento da energização"],
@@ -101,7 +110,7 @@ const SERVICES = [
     summary:"Montagem de painéis de distribuição, comando e controle, com organização, identificação e testes antes da entrega.",
     description:["Montagem de painéis elétricos de distribuição, comando e controle sob medida para cada aplicação industrial. O trabalho inclui a organização interna dos componentes, a identificação de circuitos e a conferência elétrica, com testes realizados antes da entrega — o painel chega à obra pronto para entrar em operação.","Todos os painéis são montados com componentes definidos em projeto e acompanhados por registro fotográfico e documentação técnica da montagem."],
     steps:["Análise do diagrama e da lista de materiais aprovada pelo cliente","Montagem mecânica de componentes e barramentos","Cabeamento, identificação e organização interna","Testes de continuidade, isolamento e funcionamento","Entrega com documentação e registro fotográfico"] },
-  { slug:"aterramento-spda", title:"Aterramento e SPDA", short:"Aterramento e SPDA", icon:"shield", image:"img/aterramento/card-aterramento.jpg",
+  { slug:"aterramento-spda", title:"Aterramento e SPDA", short:"Aterramento e SPDA", icon:"shield", image:"img/aterramento/card-aterramento-foto.jpg",
     gallery:[
       "img/aterramento/aterramento-v1.jpg",
       "img/aterramento/aterramento-v2-recorte.jpg",
@@ -110,7 +119,9 @@ const SERVICES = [
       "img/aterramento/aterramento-v7-recorte.jpg",
       "img/aterramento/aterramento-v8.jpg",
       "img/aterramento/aterramento-v9.jpg",
-      "img/aterramento/aterramento-v10-recorte.jpg"
+      "img/aterramento/aterramento-v10-recorte.jpg",
+      "img/aterramento/aterramento-terrometro.jpg",
+      "img/aterramento/aterramento-caixa-concreto.jpg"
     ],
     card:"Proteção de pessoas, equipamentos e instalações.",
     topics:["Malha de aterramento","Para-raios: captores e descidas","Medição de resistência"],
@@ -156,7 +167,7 @@ const PROJECTS = [
   { title:"Infraestrutura elétrica de armazém de grãos", service:"Instalações Industriais", slug:"instalacoes-eletricas-industriais", image:"img/projetos/armazem-graos.jpg", description:"Eletrocalhas, leitos, cabeamento de força e comando e iluminação industrial para ampliação da capacidade de armazenagem." },
   { title:"Painel de banco de capacitores", service:"Painéis Elétricos", slug:"paineis-eletricos", image:"img/projetos/banco-capacitores.jpg", description:"Montagem de painel de correção de fator de potência com identificação de circuitos e testes antes da energização." },
   { title:"Iluminação predial com LED embutido", service:"Instalações Industriais", slug:"instalacoes-eletricas-industriais", image:"img/projetos/iluminacao.jpg", description:"Substituição por luminárias LED de alta eficiência, com novos circuitos, quadros de iluminação e comissionamento." },
-  { title:"Malha de aterramento com caixa de inspeção", service:"Aterramento e SPDA", slug:"aterramento-spda", image:"img/projetos/aterramento-caixa-inspecao.jpg", description:"Malha de aterramento, captores e descidas com medição de resistência e relatório técnico de conformidade." },
+  { title:"Malha de aterramento e equipamentos", service:"Aterramento e SPDA", slug:"aterramento-spda", image:"img/aterramento/aterramento-v1.jpg", description:"Malha de aterramento, captores e descidas com medição de resistência e relatório técnico de conformidade." },
   { title:"Manutenção de CCM com bloqueio de segurança", service:"Manutenção", slug:"manutencao-eletrica", image:"img/projetos/ccm.jpg", description:"Reforma de CCM com substituição de componentes, reorganização de cabos, ensaios e relatório de execução." }
 ];
 
