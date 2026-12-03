@@ -19,12 +19,12 @@ const IMG = {
 
 /* Fotos da equipe trabalhando — alternam no bloco "Sobre a DDP Elétrica" */
 const EQUIPE = [
-  "img/sobre/equipe-1.jpg",
+  "img/sobre/sobre-se027.jpg",
   "img/sobre/sobre-01.jpg",
   "img/sobre/sobre-02.jpg",
   "img/sobre/sobre-03.jpg",
   "img/sobre/sobre-04.jpg",
-  "img/sobre/sobre-05.jpg",
+  "img/sobre/sobre-05-cubiculo.jpg",
   "img/sobre/sobre-06.jpg"
 ];
 

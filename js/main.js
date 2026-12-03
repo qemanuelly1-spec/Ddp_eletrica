@@ -324,7 +324,13 @@ function formStep2(preSvc){
           <label class="chk"><input type="checkbox" name="doc" value="Outros (PDF, imagens ou DWG)"> Outros (PDF, imagens, DWG)</label>
         </div>
         <label class="chk" style="margin-top:12px"><input type="checkbox" id="campo"> Não tenho os documentos, preciso de levantamento em campo.</label>
-      </div>` : ""}
+      </div>` : `
+      <div class="fgroup"><h6>Documentos (opcional)</h6>
+        <p class="hint">Tem algum documento para enviar? Marque abaixo e anexe na conversa do WhatsApp logo após o envio.</p>
+        <div class="docs">
+          <label class="chk"><input type="checkbox" name="doc" value="PDF e imagens"> PDF e imagens</label>
+        </div>
+      </div>`}
       <div class="ffoot">
         <small>${ic("lock")} Ao enviar, o WhatsApp abre com a mensagem pronta. É só tocar em enviar.</small>
         <button type="submit" class="btn btn-amber">Enviar solicitação ${arrow}</button>
@@ -332,11 +338,11 @@ function formStep2(preSvc){
     </form>`;
 }
 
-function formSuccess(link){
+function formSuccess(link, temDocs){
   return `<div class="success">
     <div class="ok">${ic("check")}</div>
     <h3 style="font-size:28px;text-transform:uppercase">Solicitação pronta!</h3>
-    <p>Abrimos o WhatsApp com sua solicitação preenchida. Se ele não abriu, toque no botão abaixo.${F.tipo==="PJ" ? " Aproveite a conversa para anexar os documentos do projeto." : ""}</p>
+    <p>Abrimos o WhatsApp com sua solicitação preenchida. Se ele não abriu, toque no botão abaixo.${F.tipo==="PJ" ? " Aproveite a conversa para anexar os documentos do projeto." : temDocs ? " Aproveite a conversa para anexar os documentos que você marcou." : ""}</p>
     <a href="${link}" target="_blank" rel="noopener" class="btn btn-amber">Abrir WhatsApp ${arrow}</a>
     <div style="margin-top:18px"><button class="alt" id="novo">Nova solicitação</button></div>
   </div>`;
@@ -401,11 +407,13 @@ function mountForm(preSvc){
         L.push("");
         L.push("*Documentos disponíveis:* " + (docs.length ? docs.join(", ") + " (vou anexar nesta conversa)" : "nenhum informado"));
         L.push("*Precisa de levantamento em campo:* " + (campo ? "Sim" : "Não"));
+      } else if (docs.length) {
+        L.push("", "*Documentos:* " + docs.join(", ") + " (vou anexar nesta conversa)");
       }
       L.push("", "_Enviado em " + new Date().toLocaleString("pt-BR") + "_");
       const link = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(L.join("\n"));
       window.open(link, "_blank");
-      card.innerHTML = formSuccess(link);
+      card.innerHTML = formSuccess(link, docs.length > 0);
       card.querySelector("#novo").onclick = () => { F.tipo = null; render(); };
     };
   };
