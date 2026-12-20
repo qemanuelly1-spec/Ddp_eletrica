@@ -7,5 +7,6 @@ const CONFIG = {
   email: "ddpeletrica-to@hotmail.com",
   site: "https://ddpeletrica.com.br",
   fundacao: 2011,
-  anosDeMercado: 16                   // atualize todo ano
+  anosDeMercado: 16,                  // atualize todo ano
+  natal: true                         // modo natalino: true = ligado, false = desligado
 };
