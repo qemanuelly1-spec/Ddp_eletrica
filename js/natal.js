@@ -19,6 +19,15 @@
   .natal-luzes i.c3{background:#3FA9FF;box-shadow:0 2px 10px 2px rgba(63,169,255,.75);animation-delay:1.2s}
   @keyframes natalPisca{0%,100%{opacity:1}50%{opacity:.25;box-shadow:none}}
   .natal-neve{position:fixed;inset:0;pointer-events:none;z-index:45}
+  .natal-pop{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(11,31,58,.45);backdrop-filter:blur(4px);animation:natalFade .35s ease}
+  .natal-pop .natal-card{background:var(--navy);color:#C9D2DE;max-width:400px;width:100%;border-radius:14px;padding:34px 34px 30px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08);animation:natalSobe .4s ease}
+  .natal-pop h2{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:36px;color:#fff;margin:0 0 6px;line-height:1.1}
+  .natal-pop h3{font-family:Barlow,sans-serif;font-weight:800;font-size:23px;letter-spacing:.04em;text-transform:uppercase;color:var(--amber);margin:0 0 16px;line-height:1.15}
+  .natal-pop p{font-size:14px;line-height:1.6;margin:0 0 22px}
+  .natal-pop button{display:inline-block;width:auto;background:var(--amber);color:var(--ink);border:0;border-radius:6px;padding:12px 26px;font-family:Barlow,sans-serif;font-weight:700;font-size:15px;cursor:pointer}
+  .natal-pop button:hover{background:var(--amber-2)}
+  @keyframes natalFade{from{opacity:0}}
+  @keyframes natalSobe{from{opacity:0;transform:translateY(16px)}}
   @media (max-width:680px){.natal-faixa{font-size:12.5px;padding:7px 12px}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -46,7 +55,29 @@
   const burger = document.getElementById("burger"), mm = document.getElementById("mmenu");
   if (burger && mm && nav) burger.addEventListener("click", () => { mm.style.top = Math.max(0, nav.getBoundingClientRect().bottom) + "px"; });
 
-  /* 3. Neve leve (desligada para quem prefere menos movimento) */
+  /* 3. Aviso de Boas Festas (aparece uma vez por visita) */
+  let visto = false;
+  try { visto = sessionStorage.getItem("ddpNatalVisto") === "1"; } catch (e) {}
+  if (!visto) {
+    const pop = document.createElement("div");
+    pop.className = "natal-pop";
+    pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-label", "Boas Festas");
+    pop.innerHTML = `<div class="natal-card">
+      <h2>Boas Festas!</h2>
+      <h3>Feliz Natal e próspero ${ano}</h3>
+      <p>A DDP Elétrica agradece a confiança de clientes e parceiros. Que o novo ano chegue com muita energia!</p>
+      <button type="button">Continuar no site</button>
+    </div>`;
+    const fecha = () => { pop.remove(); document.removeEventListener("keydown", esc); try { sessionStorage.setItem("ddpNatalVisto", "1"); } catch (e) {} };
+    const esc = e => { if (e.key === "Escape") fecha(); };
+    pop.addEventListener("click", e => { if (e.target === pop) fecha(); });
+    pop.querySelector("button").onclick = fecha;
+    document.addEventListener("keydown", esc);
+    document.body.appendChild(pop);
+    setTimeout(() => pop.querySelector("button").focus(), 50);
+  }
+
+  /* 4. Neve leve (desligada para quem prefere menos movimento) */
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = document.createElement("canvas");
   cv.className = "natal-neve"; cv.setAttribute("aria-hidden", "true");
